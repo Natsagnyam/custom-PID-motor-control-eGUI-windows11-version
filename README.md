@@ -101,7 +101,7 @@ $$y_{\text{speed\_fb}}[k] = \left\lfloor \frac{\text{Speed}[k] \cdot K_3}{K_4} \
 
 
 ### 2.3 Reference C Implementation
-
+Note: first output is always wrong due to the way of how it works. It requires a previous output or input. Or it requires something does not exist in first iteration. That is why it is ignorable 
 ```c
 void lag(int64_t in1, int64_t T, int64_t *out) {
     if (T < 2) T = 2;
@@ -119,9 +119,9 @@ void integrator(int64_t in1, int64_t T, int64_t *out, int64_t Limit) {
 }
 void differentiator(int64_t in1, int64_t T, int64_t *out) {
     if (T < 2) T = 2;
-    static int64_t copy_in;
-    copy_in = *in1;    
-    *out = (copy_in- in1) / T;    
+    static int64_t copy_in;    
+    *out = (in1 - copy_in) / T;    // differentiator_out_new = (in_new - in_prev) / T;
+    copy_in = in1;    
 }
 
 // Parallel Lag-Lead terms (Signed Integer i64, K > 0, T > 1)
