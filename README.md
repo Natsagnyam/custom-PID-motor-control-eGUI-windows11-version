@@ -109,6 +109,31 @@ void lag(int64_t in1, int64_t T, int64_t *out) {
     *out = copy_out + (in1 - copy_out) / T;
     copy_out = *out;
 }
+void integrator(int64_t in1, int64_t T, int64_t *out, int64_t Limit) {
+    if (T < 2) T = 2;
+    static int64_t copy_out;
+    *out = copy_out + (in1) / T;
+    copy_out = *out;
+    // Clamps out to the range [-Limit, +Limit]
+    out = (out > Limit) ? Limit : ((out < -Limit) ? -Limit : out);
+}
+void differentiator(int64_t in1, int64_t T, int64_t *out) {
+    if (T < 2) T = 2;
+    static int64_t copy_in;
+    copy_in = *in1;    
+    *out = (copy_in- in1) / T;    
+}
+
+/*
+The  lead() doe not have natural layout but in circuitry lead  = in - lag 
+like shown below:
+Lead Branch (TP-B):
+*/
+$$G_{\text{lead}}(s) = 1 - \frac{1}{1 + s T_2} = \frac{s T_2}{1 + s T_2}$$
+lag(in1, T2, &out2);          // Lead-start
+sum(in1, (-1) * out2, &lead); // Lead-end (TP-B)
+
+
 
 // Parallel Lag-Lead terms (Signed Integer i64, K > 0, T > 1)
 lag(in1, T1, &out1);          // Lag term (TP-A)
