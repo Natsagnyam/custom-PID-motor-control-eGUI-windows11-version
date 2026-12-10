@@ -136,16 +136,16 @@ lag(out3, Tm, &OUTPUT);       // Plant output (TP-C)
 /*
 The  lead() doe not have natural layout but in circuitry lead  = in - lag 
 like shown below:
-Lead Branch (TP-B):
+Lead term (TP-B):
 */
 lag(in1, T2, &out2);          // Lead-start
 sum(in1, (-1) * out2, &lead); // Lead-end (TP-B)
 ```
+* **The Lead term ($\text{TP-B}$):**
+
+$$G_{\text{lead}}(s) = 1 - \frac{1}{1 + s T_2} = \frac{s T_2}{1 + s T_2}$$
+
 ---
-* **The Lead Terms:**
-
-$$\text{out}_1[k] = \text{lag}(u_1[k],\; T_1) \quad (\text{TP-A})$$
-
 
 ## 3. Laboratory Test Instructions (For Students)
 
