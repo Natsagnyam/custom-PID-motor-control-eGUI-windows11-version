@@ -105,23 +105,19 @@ Note: first output is always wrong due to the way of how it works. It requires a
 ```c
 void lag(int64_t in1, int64_t T, int64_t *out) {
     if (T < 2) T = 2;
-    static int64_t copy_out;
-    *out = copy_out + (in1 - copy_out) / T;
-    copy_out = *out;
+    *out = *out + (in1 - *out) / T;    
 }
 void integrator(int64_t in1, int64_t T, int64_t *out, int64_t Limit) {
     if (T < 2) T = 2;
-    static int64_t copy_out;
-    *out = copy_out + (in1) / T;
-    copy_out = *out;
+    *out = *out + (in1 / T);    
     // Clamps out to the range [-Limit, +Limit]
-    out = (out > Limit) ? Limit : ((out < -Limit) ? -Limit : out);
+    *out = (*out > Limit) ? Limit : ((*out < -Limit) ? -Limit : *out);
 }
-void differentiator(int64_t in1, int64_t T, int64_t *out) {
+void differentiator(int64_t in1, int64_t *in2, int64_t T, int64_t *out, int64_t Limit) {
     if (T < 2) T = 2;
-    static int64_t copy_in;    
-    *out = (in1 - copy_in) / T;    // differentiator_out_new = (in_new - in_prev) / T;
-    copy_in = in1;    
+    *out = (in1 - *in2) / T;    // differentiator_out_new = ( in_new - in_prev) / T;    
+    *in2 = in1;    
+    *out = (*out > Limit) ? Limit : ((*out < -Limit) ? -Limit : *out);
 }
 
 // Parallel Lag-Lead terms (Signed Integer i64, K > 0, T > 1)
