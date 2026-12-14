@@ -11,11 +11,16 @@
 
 ![PID](/jpeg/pid.jpg)
 
+Turn off the Smart App Control 
+![Turn_off_the_SmartAppControl](/jpeg/SmartAppControl.jpg)
+
+
 ## 1. Quick Download & Run on Windows 11 (For Students)
 
 No Rust toolchain or compiler is required to run the prebuilt binary:
 
 1. Open the **[Releases](https://github.com/Natsagnyam/custom-PID-motor-control-eGUI-windows11-version/releases)** page on GitHub.
+1.a. Turn off the Smart App Control 
 2. Download **`natska-custom-pid-egui.exe`** (and optional `.sha256` checksum) from the latest release assets.
 3. Verify the file hash in Windows PowerShell (optional):
    ```powershell
