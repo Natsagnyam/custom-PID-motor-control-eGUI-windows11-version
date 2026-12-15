@@ -1,4 +1,4 @@
-## To help protect the UK economy from shortcomings in academic RTOS and PID tools.
+## Mission: To help protect the UK economy from shortcomings in academic RTOS and PID tools.
 # Natska Industrial Control Tuning — Windows 11 Edition (`egui`)
 
 **Deterministic Signed-Integer (`i64`) Parallel Lag-Lead Closed-Loop Motor & Road-Load Simulator**
